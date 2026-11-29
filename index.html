@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>uTools主搜应用导入</title>
+<style>
+:root { color-scheme: light dark; font: 14px system-ui, "Microsoft YaHei", sans-serif; --surface: light-dark(#fff,#24262a); --page: light-dark(#f5f7fa,#191a1e); --text: light-dark(#192435,#edf1f7); --muted: light-dark(#56647a,#aeb9ca); --border: light-dark(#dce3ed,#3b424f); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); }
+main { max-width: 850px; margin: auto; padding: 22px; }
+h1 { margin: 0 0 6px; font-size: 24px; }
+h2 { margin: 0; font-size: 15px; }
+p { margin: 0; }
+header p, small, #status { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 16px; overflow: hidden; }
+.bar, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+.bar { flex-wrap: wrap; }
+ul { list-style: none; padding: 0; margin: 0; }
+.row { border-top: 1px solid var(--border); }
+.row small { display: block; margin-top: 3px; overflow-wrap: anywhere; }
+.row > div { min-width: 0; overflow-wrap: anywhere; }
+button, input { font: inherit; }
+button { flex-shrink: 0; padding: 6px 11px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: inherit; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid #568cff; outline-offset: 2px; }
+.primary { background: #2458ce; color: white; border-color: #2458ce; }
+input { min-width: 120px; flex: 1; color: inherit; background: var(--page); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; }
+#status { padding: 0 14px 11px; min-height: 1.4em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tag { color: var(--muted); flex-shrink: 0; font-size: 12px; }
+#results-view { max-height: min(44vh, 380px); overflow: auto; scrollbar-gutter: stable; overflow-anchor: none; contain: layout paint; }
+#list .row { height: 60px; padding-block: 6px; }
+#list .row > div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#list .row small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dialog { width: min(560px, 90vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+dialog::backdrop { background: #0006; }
+dialog p { margin: 10px 0; }
+#remove-paths { max-height: 160px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+dialog form { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+#list .row > .row-actions { display: flex; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 6px; overflow: visible; }
+.row-locations { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.location { background: transparent; border: 0; padding: 1px 4px; font-size: 12px; color: light-dark(#2458ce,#92b4ff); text-align: right; }
+.location:hover { text-decoration: underline; }
+.brand { display: flex; gap: 10px; align-items: center; }
+.brand img { display: block; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><img src="app-icon.png" width="42" height="42" alt=""><div><h1>uTools主搜应用导入</h1><p>复制应用快捷方式到当前用户的开始菜单，让 uTools 主搜索收录。</p></div></header>
+<section class="card" aria-labelledby="sources-heading">
+<div class="bar"><h2 id="sources-heading">扫描目录</h2><button id="choose">添加文件夹</button></div>
+<ul id="folders" aria-label="扫描目录"></ul>
+</section>
+<section class="card" aria-label="快捷方式">
+<div class="bar">
+<input id="filter" type="search" aria-label="按名称筛选" placeholder="按名称筛选">
+<button id="refresh">刷新</button>
+<button id="import-all" class="primary">导入全部</button>
+</div>
+<p id="status" role="status"></p>
+<div id="results-view" tabindex="0" aria-label="滚动查看快捷方式"><ul id="list"></ul></div>
+</section>
+</main>
+<dialog id="remove-dialog" aria-labelledby="remove-heading">
+<h2 id="remove-heading">从开始菜单移除</h2>
+<p id="remove-description"></p>
+<pre id="remove-paths"></pre>
+<form method="dialog">
+<button autofocus>取消</button>
+<button type="button" id="confirm-remove" class="primary">确认移除</button>
+</form>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>

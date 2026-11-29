@@ -1,0 +1,12 @@
+{
+  "main": "index.html",
+  "logo": "app-icon.png",
+  "preload": "preload.js",
+  "features": [
+    {
+      "code": "main-search-import",
+      "platform": "win32",
+      "cmds": ["uTools主搜应用导入", "uTools主搜导入", "导入快捷方式"]
+    }
+  ]
+}
