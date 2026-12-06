@@ -23,6 +23,7 @@ try {
   }
 } catch {}
 let busy = false
+let exitPending = false
 let unreadable = []
 let notice = ''
 let lastScanAt = 0
@@ -197,6 +198,7 @@ async function scan(message = '') {
   } finally {
     busy = false
     render()
+    if (exitPending) utools.outPlugin(true)
   }
 }
 
@@ -299,5 +301,15 @@ filter.addEventListener('input', () => {
 })
 batch.addEventListener('click', () => importItems(shortcuts.filter(available)))
 utools.onPluginEnter(() => {
+  exitPending = false
   if (Date.now() - lastScanAt >= 30000) scan()
+})
+
+utools.onPluginOut(isKill => {
+  if (isKill) return
+  if (busy) {
+    exitPending = true
+  } else {
+    utools.outPlugin(true)
+  }
 })
